@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>PDA Builder & Simulator</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header>
+    <h1>PDA Builder & Simulator</h1>
+  </header>
+
+  <section class="toolbar">
+    <div class="row">
+      <button id="mode-add-state">Add State</button>
+      <button id="mode-add-trans">Add Transition</button>
+      <button id="mode-set-start">Set Start</button>
+      <button id="mode-toggle-accept">Toggle Accept</button>
+      <button id="mode-move">Move/Select</button>
+      <button id="clear-btn">Clear</button>
+    </div>
+    <div class="row">
+      <label>Input string:
+        <input id="input-string" type="text" placeholder="e.g. aabb"/>
+      </label>
+      <button id="simulate-btn">Simulate</button>
+      <span id="result"></span>
+    </div>
+  </section>
+
+  <main>
+    <div class="left">
+      <svg id="stage" width="900" height="520"></svg>
+    </div>
+    <aside class="right">
+      <div class="panel">
+        <h3>PDA Config</h3>
+        <div class="config-line">
+          <label>Bottom-of-stack symbol (Z₀):</label>
+          <input id="z0-input" type="text" value="Z" maxlength="3"/>
+        </div>
+        <div class="config-line">
+          <label>Accept by:</label>
+          <select id="accept-mode">
+            <option value="final">Final State</option>
+            <option value="empty">Empty Stack</option>
+            <option value="both">Final State & Empty Stack</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Stack (live)</h3>
+        <div id="stack-view" class="stack-box">[ empty ]</div>
+      </div>
+
+      <div class="panel">
+        <h3>Transitions</h3>
+        <div class="hint">Format: input, stackTop → push</div>
+        <ul id="trans-list" class="trans-list"></ul>
+      </div>
+
+      <div class="panel">
+        <h3>Log</h3>
+        <pre id="log" class="log"></pre>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Small modal for adding a transition -->
+  <dialog id="trans-modal">
+    <form method="dialog" id="trans-form">
+      <h3>Add PDA Transition</h3>
+      <p id="trans-fromto"></p>
+      <div class="form-row">
+        <label>Input symbol (ε allowed):
+          <input id="tm-input" type="text" placeholder="a or ε" maxlength="5"/>
+        </label>
+      </div>
+      <div class="form-row">
+        <label>Stack top (required):
+          <input id="tm-top" type="text" placeholder="e.g. Z or A" maxlength="5"/>
+        </label>
+      </div>
+      <div class="form-row">
+        <label>Push string (ε for no push):
+          <input id="tm-push" type="text" placeholder="e.g. AZ or ε" maxlength="20"/>
+        </label>
+      </div>
+      <menu>
+        <button value="cancel">Cancel</button>
+        <button id="tm-save" value="default">Save</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
